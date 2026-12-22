@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Logo Generator — Brand Brief to Six Logo Concepts</title>
-<meta name="description" content="Self-hosted PHP + MySQL logo generator: turn a brand brief into six original procedural SVG logo concepts, refine typeface, lockup and palette in a browser editor, and export sanitized SVG plus transparent PNG with licence records.">
+<meta name="description" content="Working browser demo plus self-hosted PHP + MySQL logo generator: turn a brand brief into six original procedural SVG logo concepts, refine typeface, lockup and palette in a browser editor, and export sanitized SVG plus transparent PNG with licence records.">
 <style>
 :root{
   --ink:#0b120e; --char:#111a14; --char2:#16211a; --paper:#f4f8f2; --muted:#5b6b60;
@@ -86,6 +86,25 @@ h1{font-size:clamp(2.5rem,6.2vw,4.3rem);line-height:1.05;letter-spacing:-.035em;
 .float-badge{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,rgba(5,150,105,.35),rgba(163,230,53,.18));border:1px solid rgba(163,230,53,.5);color:#ecfccb;font-size:.86rem;font-weight:700;padding:10px 17px;border-radius:14px}
 .mock-caption{position:relative;z-index:1;text-align:center;color:#7d927f;font-size:.88rem;padding:18px 22px 34px;background:var(--char)}
 .mock-caption strong{color:#b9d2bf}
+
+
+/* Working browser demo studio */
+.studio-form{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;margin:4px 0 20px;color-scheme:dark}
+.field{display:grid;gap:7px;color:#b9d2bf;font-size:.82rem;font-weight:750;letter-spacing:.04em;text-transform:uppercase}
+.field input,.field select{width:100%;min-height:48px;border-radius:13px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:.98rem;font-weight:600;letter-spacing:0;text-transform:none;padding:11px 14px}
+.field input::placeholder{color:#7d927f}
+.field input:focus,.field select:focus{outline:3px solid var(--lime);outline-offset:2px;border-color:transparent}
+.studio-actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}
+.btn-studio{padding:11px 22px;font-size:.92rem;cursor:pointer;font-family:inherit}
+button.tile{font:inherit;width:100%;border:2px solid transparent;cursor:pointer;padding:14px 12px 10px}
+button.tile.dark{border-color:rgba(163,230,53,.22)}
+button.tile.selected{border-color:var(--lime);box-shadow:0 0 0 3px rgba(163,230,53,.35),0 16px 34px rgba(0,0,0,.3)}
+.tile svg{width:100%;height:auto;max-width:320px;border-radius:12px}
+.toolbar-spacer{flex:1}
+.studio-status{color:#93ad99;font-size:.9rem;margin:14px 2px 0;min-height:1.4em}
+.studio-status strong{color:#d9f99d}
+@media(max-width:820px){.studio-form{grid-template-columns:1fr 1fr}.field-brand{grid-column:1/-1}}
+@media(max-width:520px){.studio-form{grid-template-columns:1fr}.studio-actions .btn{flex:1;justify-content:center}.toolbar .btn{flex:1;justify-content:center}}
 
 /* Sections */
 section{padding:86px 0}
@@ -172,7 +191,7 @@ footer{background:var(--ink);color:#93ad99;padding:56px 0 40px}
       AI Logo Generator
     </a>
     <div class="nav-links">
-      <a href="#concepts">Concepts</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="#studio">Try demo</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </div>
     <a class="btn btn-lime btn-nav" href="https://github.com/shubhamgautambagde/ai-logo-generator">View source</a>
   </div>
@@ -180,72 +199,84 @@ footer{background:var(--ink);color:#93ad99;padding:56px 0 40px}
 
 <header id="top">
   <div class="wrap hero">
-    <span class="pill"><span class="dot" aria-hidden="true"></span>Static demo — the full PHP + MySQL app needs its own hosting and does not run on GitHub Pages</span>
+    <span class="pill"><span class="dot" aria-hidden="true"></span>Working browser demo below — procedural SVG in your browser, no external AI provider. The full PHP + MySQL app needs its own hosting.</span>
     <h1>From brand brief to <span class="grad">six logo concepts</span> you actually own.</h1>
-    <p class="lede">Describe your company, tagline, industry and mood. A local procedural SVG engine generates six original logo concepts, you refine typeface, lockup and palette in a browser editor, then export sanitized SVG and transparent PNG with a licence record for every file.</p>
+    <p class="lede">Describe your company, tagline, industry and mood. A local procedural SVG engine generates six original logo concepts, you refine typeface, lockup and palette in a browser editor, then export sanitized SVG and transparent PNG with a licence record for every file. Try the working browser demo below — same procedural idea, running entirely in JavaScript.</p>
     <div class="ctas">
-      <a class="btn btn-lime" href="https://github.com/shubhamgautambagde/ai-logo-generator">Get the source on GitHub
+      <a class="btn btn-lime" href="#studio">Try the browser demo
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-ghost" href="#pricing">See pricing — from ₹0</a>
+      <a class="btn btn-ghost" href="https://github.com/shubhamgautambagde/ai-logo-generator">Get the source</a>
     </div>
     <p class="hero-note">Self-hosted <strong>PHP 8.3+ / MySQL 8+</strong> · No framework, no Composer packages · Shared-hosting friendly</p>
   </div>
 
-  <div class="mock-zone" id="concepts">
-    <div class="mock" role="img" aria-label="Illustration of the concept gallery: six example logo concepts with editor controls for typeface, palette and lockup, and light and dark preview.">
-      <div class="mock-bar" aria-hidden="true">
+  <div class="mock-zone" id="studio">
+    <div class="mock">
+      <div class="mock-bar">
         <span class="tl" style="background:#f87171"></span><span class="tl" style="background:#fbbf24"></span><span class="tl" style="background:#a3e635"></span>
-        <span class="mock-url">your-site.example/concepts</span>
+        <span class="mock-url">Browser demo — runs locally, nothing is uploaded</span>
       </div>
       <div class="mock-title">
         <div>
-          <h2>Concept gallery</h2>
-          <p>Six seeded concepts per brief — pick one, then open the editor.</p>
+          <h2>Logo studio — working browser demo</h2>
+          <p>Enter a brand, generate six original SVG concepts, select one, then download it. Everything runs locally in your browser.</p>
         </div>
-        <div class="toggle" role="group" aria-label="Preview mode (illustration)">
+        <div class="toggle" role="group" aria-label="Concept preview mode">
           <button type="button" aria-pressed="true" id="btn-light">Light</button>
           <button type="button" aria-pressed="false" id="btn-dark">Dark</button>
         </div>
       </div>
 
-      <div class="concepts" id="tiles">
-        <div class="tile"><span class="num">01</span><span class="sel">Selected</span>
-          <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#059669" stroke-width="5"/><path d="M20 40c6-12 18-12 24 0" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="24" r="4.5" fill="#059669"/></svg>
-          <div class="wordmark">Nova Brew</div><div class="tag">Coffee Roasters</div></div>
+      <form class="studio-form" id="studio-form">
+        <label class="field field-brand">Brand name
+          <input id="brand-input" name="brand" type="text" value="Nova Brew" maxlength="40" autocomplete="off" placeholder="e.g. Nova Brew">
+        </label>
+        <label class="field">Industry
+          <select id="industry-input" name="industry">
+            <option value="coffee" selected>Coffee &amp; Food</option>
+            <option value="technology">Technology</option>
+            <option value="fitness">Fitness &amp; Sport</option>
+            <option value="nature">Organic &amp; Nature</option>
+            <option value="creative">Creative Studio</option>
+            <option value="finance">Finance</option>
+            <option value="realestate">Real Estate</option>
+            <option value="beauty">Fashion &amp; Beauty</option>
+          </select>
+        </label>
+        <label class="field">Style
+          <select id="style-input" name="style">
+            <option value="modern" selected>Modern minimal</option>
+            <option value="bold">Bold geometric</option>
+            <option value="elegant">Elegant serif</option>
+            <option value="playful">Playful rounded</option>
+            <option value="classic">Classic badge</option>
+          </select>
+        </label>
+        <div class="studio-actions">
+          <button class="btn btn-lime btn-studio" type="submit" id="generate-btn">Generate 6 concepts</button>
+          <button class="btn btn-ghost btn-studio" type="button" id="regen-btn">Regenerate</button>
+        </div>
+      </form>
 
-        <div class="tile"><span class="num">02</span>
-          <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 48L26 18l10 16 7-9 13 23z" fill="#111a14"/><path d="M26 18l5 8-5 3-4-4z" fill="#a3e635"/></svg>
-          <div class="wordmark">PeakFit</div><div class="tag">Strength Studio</div></div>
+      <div class="concepts" id="tiles" aria-label="Generated logo concepts"></div>
+      <noscript><p class="studio-status">This browser demo needs JavaScript to generate concepts. The full application generates them server-side with PHP.</p></noscript>
 
-        <div class="tile"><span class="num">03</span>
-          <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="12" width="40" height="40" rx="12" fill="#059669"/><path d="M22 42V24l10 10 10-10v18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="wordmark">Meadowly</div><div class="tag">Organic Goods</div></div>
-
-        <div class="tile"><span class="num">04</span>
-          <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l7 17 18 2-13 12 4 18-16-10-16 10 4-18L7 25l18-2z" fill="none" stroke="#65a30d" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="31" r="5" fill="#059669"/></svg>
-          <div class="wordmark">Orbitly</div><div class="tag">Cloud Services</div></div>
-
-        <div class="tile"><span class="num">05</span>
-          <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50c14 0 26-12 26-30 10 2 12 6 10 12-3 12-18 22-36 18z" fill="#a3e635"/><path d="M14 50c8-10 18-18 30-24" fill="none" stroke="#047857" stroke-width="4" stroke-linecap="round"/></svg>
-          <div class="wordmark">Verdant</div><div class="tag">Landscape Co.</div></div>
-
-        <div class="tile"><span class="num">06</span>
-          <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="32" r="15" fill="#059669" opacity=".85"/><circle cx="40" cy="32" r="15" fill="#a3e635" opacity=".85"/></svg>
-          <div class="wordmark">Duotone</div><div class="tag">Design Partners</div></div>
+      <div class="toolbar">
+        <span class="chip"><b>T</b> <span id="chip-font">Typeface</span></span>
+        <span class="chip">Palette <span class="swatches" id="chip-swatches"></span></span>
+        <span class="chip" id="chip-seed">Seed</span>
+        <span class="toolbar-spacer"></span>
+        <button class="btn btn-lime btn-studio" type="button" id="download-svg">Download SVG</button>
+        <button class="btn btn-ghost btn-studio" type="button" id="download-png">Download PNG</button>
       </div>
-
-      <div class="toolbar" aria-hidden="true">
-        <span class="chip"><b>T</b> Typeface · Geometric Sans</span>
-        <span class="chip">Palette <span class="swatches"><span class="sw" style="background:#059669"></span><span class="sw" style="background:#a3e635"></span><span class="sw" style="background:#111a14"></span></span></span>
-        <span class="chip">Lockup · Horizontal / Vertical / Badge</span>
-        <span class="chip">Tagline · On</span>
-      </div>
-      <div class="badge-row" aria-hidden="true">
-        <span class="float-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Sanitized SVG + transparent PNG export</span>
-        <span class="float-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Licence + provenance record per export</span>
+      <p class="studio-status" id="studio-status" role="status" aria-live="polite"></p>
+      <div class="badge-row">
+        <span class="float-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Exports include the light or dark background you preview</span>
+        <span class="float-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Procedural browser demo — no external AI provider, nothing is uploaded</span>
       </div>
     </div>
-    <p class="mock-caption">Concept tiles above are <strong>illustrative examples</strong> with invented brand names, drawn as inline SVG — the real app generates concepts from your brief.</p>
+    <p class="mock-caption">The studio above is a <strong>working browser demo</strong>: a local procedural SVG engine in JavaScript, not an AI model. The full self-hosted app adds accounts, quotas, an editor, licence records and server-side exports.</p>
   </div>
 </header>
 
@@ -347,7 +378,7 @@ footer{background:var(--ink);color:#93ad99;padding:56px 0 40px}
     </div>
     <div class="limits reveal">
       <h3>Honest limits, in one place</h3>
-      <p><strong>Local engine only</strong> — no external AI provider is wired. <strong>No live payments</strong> — checkout is pending-only. <strong>Mail logs by default</strong> until SMTP is configured. PNG renders in the browser canvas and is validated on the server. This page is a static demo; the application itself needs PHP + MySQL hosting.</p>
+      <p><strong>Local engine only</strong> — no external AI provider is wired. <strong>No live payments</strong> — checkout is pending-only. <strong>Mail logs by default</strong> until SMTP is configured. PNG renders in the browser canvas and is validated on the server. The studio at the top of this page is a working browser demo (procedural JavaScript, no AI provider); the full application itself needs PHP + MySQL hosting.</p>
     </div>
   </div>
 </section>
@@ -362,31 +393,337 @@ footer{background:var(--ink);color:#93ad99;padding:56px 0 40px}
         <a href="https://github.com/shubhamgautambagde/ai-logo-generator">github.com/shubhamgautambagde/ai-logo-generator</a>
       </div>
     </div>
-    <small>Self-hosted PHP 8.3+ / MySQL 8+ · Static demo page — the full application does not run on GitHub Pages.</small>
+    <small>Self-hosted PHP 8.3+ / MySQL 8+ · Working browser demo on this page — the full PHP + MySQL application does not run on GitHub Pages.</small>
   </div>
 </footer>
 
 <script>
 (function(){
-  var light=document.getElementById('btn-light'),dark=document.getElementById('btn-dark'),
-      tiles=document.querySelectorAll('#tiles .tile');
-  function setMode(isDark){
-    tiles.forEach(function(t){t.classList.toggle('dark',isDark);});
-    light.setAttribute('aria-pressed',String(!isDark));
-    dark.setAttribute('aria-pressed',String(isDark));
-  }
-  light.addEventListener('click',function(){setMode(false);});
-  dark.addEventListener('click',function(){setMode(true);});
+'use strict';
 
-  var els=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-    },{threshold:.12});
-    els.forEach(function(el){io.observe(el);});
-  }else{
-    els.forEach(function(el){el.classList.add('in');});
+/* ---------- Pure procedural logo engine (no external AI provider) ---------- */
+var PALETTES=[
+  ['#059669','#a3e635'],['#0f766e','#f59e0b'],['#1d4ed8','#38bdf8'],
+  ['#7c3aed','#f472b6'],['#b91c1c','#f97316'],['#111827','#eab308'],
+  ['#065f46','#34d399'],['#9d174d','#fb7185'],['#0369a1','#2dd4bf'],
+  ['#854d0e','#facc15'],['#3730a3','#a5b4fc'],['#166534','#84cc16']
+];
+var INDUSTRIES={
+  coffee:{label:'Coffee & Food',descriptor:'Coffee Roasters',palette:0,types:['ring','badge','leaf','overlap']},
+  technology:{label:'Technology',descriptor:'Digital Solutions',palette:2,types:['orbit','hex','bars','diamond']},
+  fitness:{label:'Fitness & Sport',descriptor:'Strength Studio',palette:4,types:['peak','bars','hex','diamond']},
+  nature:{label:'Organic & Nature',descriptor:'Organic Goods',palette:6,types:['leaf','ring','overlap','badge']},
+  creative:{label:'Creative Studio',descriptor:'Design Partners',palette:3,types:['overlap','diamond','orbit','square']},
+  finance:{label:'Finance',descriptor:'Financial Services',palette:8,types:['bars','hex','ring','badge']},
+  realestate:{label:'Real Estate',descriptor:'Property Group',palette:5,types:['peak','square','badge','ring']},
+  beauty:{label:'Fashion & Beauty',descriptor:'Beauty Studio',palette:7,types:['ring','leaf','diamond','overlap']}
+};
+var FONTS=[
+  {name:'Geometric Sans',stack:"'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif",weight:800,spacing:0},
+  {name:'Humanist Sans',stack:"Verdana,Geneva,'Segoe UI',sans-serif",weight:700,spacing:.5},
+  {name:'Classic Serif',stack:"Georgia,'Times New Roman',serif",weight:700,spacing:.5},
+  {name:'Editorial Serif',stack:"'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif",weight:700,spacing:1},
+  {name:'Rounded Sans',stack:"'Trebuchet MS','Segoe UI',Verdana,sans-serif",weight:800,spacing:.3},
+  {name:'Technical Mono',stack:"'Courier New',Courier,monospace",weight:700,spacing:1.5}
+];
+var STYLES={
+  modern:{label:'Modern minimal',fonts:[0,1,4,0,1,4],types:['ring','hex','overlap','orbit','square','bars'],upper:false},
+  bold:{label:'Bold geometric',fonts:[0,1,0,5,0,1],types:['hex','peak','bars','square','diamond','ring'],upper:true},
+  elegant:{label:'Elegant serif',fonts:[2,3,2,3,2,3],types:['ring','badge','leaf','diamond','overlap','orbit'],upper:false},
+  playful:{label:'Playful rounded',fonts:[4,0,4,1,4,0],types:['overlap','orbit','square','leaf','ring','diamond'],upper:false},
+  classic:{label:'Classic badge',fonts:[2,3,0,2,3,0],types:['badge','ring','diamond','hex','leaf','peak'],upper:true}
+};
+var ALL_TYPES=['ring','hex','overlap','peak','leaf','diamond','square','orbit','bars','badge'];
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+}
+function hashSeed(str){
+  var h=2166136261;
+  for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+  return h>>>0;
+}
+function mulberry32(seed){
+  var a=seed>>>0;
+  return function(){
+    a=(a+0x6D2B79F5)>>>0;
+    var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);
+    return ((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+function shuffled(list,rng){
+  var out=list.slice();
+  for(var i=out.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=out[i];out[i]=out[j];out[j]=t;}
+  return out;
+}
+function initialsOf(brand){
+  var words=brand.trim().split(/\s+/).filter(Boolean);
+  if(!words.length)return 'B';
+  if(words.length>1)return (words[0][0]+words[1][0]).toUpperCase();
+  var caps=words[0].replace(/[^A-Z]/g,'');
+  if(caps.length>=2)return caps.slice(0,2);
+  return words[0].slice(0,2).toUpperCase();
+}
+function slugOf(brand){
+  var s=brand.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  return s||'brand';
+}
+
+function markSVG(type,c){
+  var p=c.palette[0],a=c.palette[1],fg=c.fg,ini=esc(c.initials),font=esc(c.font.stack);
+  var iniText=function(x,y,size,fill){
+    return '<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-family="'+font+'" font-size="'+size+'" font-weight="800" fill="'+fill+'">'+ini+'</text>';
+  };
+  switch(type){
+    case 'ring':
+      return '<circle cx="160" cy="64" r="38" fill="none" stroke="'+p+'" stroke-width="6"/>'
+        +'<path d="M130 82a38 38 0 0 0 60 0" fill="none" stroke="'+a+'" stroke-width="6" stroke-linecap="round"/>'
+        +iniText(160,60,28,fg);
+    case 'hex':
+      return '<polygon points="160,22 197,43 197,85 160,106 123,85 123,43" fill="'+p+'"/>'
+        +'<polygon points="160,30 190,47 190,81 160,98 130,81 130,47" fill="none" stroke="'+a+'" stroke-width="3"/>'
+        +iniText(160,65,27,'#ffffff');
+    case 'overlap':
+      return '<circle cx="138" cy="64" r="34" fill="'+p+'" opacity="0.88"/>'
+        +'<circle cx="182" cy="64" r="34" fill="'+a+'" opacity="0.88"/>'
+        +iniText(160,65,26,'#ffffff');
+    case 'peak':
+      return '<path d="M104 100L146 34l24 34 14-18 32 50z" fill="'+p+'"/>'
+        +'<path d="M146 34l11 15-11 6-9-9z" fill="'+a+'"/>'
+        +'<circle cx="206" cy="38" r="9" fill="'+a+'"/>';
+    case 'leaf':
+      return '<path d="M116 100c34 2 62-24 66-64 16 6 20 16 16 28-8 28-42 46-82 36z" fill="'+a+'"/>'
+        +'<path d="M116 100c16-24 38-42 64-54" fill="none" stroke="'+p+'" stroke-width="5" stroke-linecap="round"/>'
+        +'<path d="M116 100c-4 6-8 9-14 11" fill="none" stroke="'+p+'" stroke-width="5" stroke-linecap="round"/>';
+    case 'diamond':
+      return '<rect x="126" y="30" width="68" height="68" rx="10" transform="rotate(45 160 64)" fill="none" stroke="'+p+'" stroke-width="6"/>'
+        +'<rect x="141" y="45" width="38" height="38" rx="6" transform="rotate(45 160 64)" fill="'+a+'"/>'
+        +iniText(160,65,20,'#ffffff');
+    case 'square':
+      return '<rect x="118" y="22" width="84" height="84" rx="24" fill="'+p+'"/>'
+        +iniText(160,65,32,'#ffffff')
+        +'<circle cx="196" cy="28" r="9" fill="'+a+'" stroke="'+c.bg+'" stroke-width="4"/>';
+    case 'orbit':
+      return '<circle cx="160" cy="64" r="26" fill="'+p+'"/>'
+        +'<ellipse cx="160" cy="64" rx="52" ry="20" transform="rotate(-22 160 64)" fill="none" stroke="'+a+'" stroke-width="5"/>'
+        +'<circle cx="205" cy="44" r="7" fill="'+a+'"/>'
+        +iniText(160,65,22,'#ffffff');
+    case 'bars':
+      return '<rect x="118" y="66" width="15" height="36" rx="4" fill="'+p+'"/>'
+        +'<rect x="141" y="46" width="15" height="56" rx="4" fill="'+a+'"/>'
+        +'<rect x="164" y="32" width="15" height="70" rx="4" fill="'+p+'"/>'
+        +'<rect x="187" y="54" width="15" height="48" rx="4" fill="'+a+'"/>'
+        +'<rect x="110" y="106" width="100" height="5" rx="2.5" fill="'+fg+'"/>';
+    case 'badge':
+      return '<path d="M160 20l36 13v30c0 24-15 38-36 47-21-9-36-23-36-47V33z" fill="'+p+'"/>'
+        +'<path d="M160 29l28 10v24c0 19-11 30-28 38-17-8-28-19-28-38V39z" fill="none" stroke="'+a+'" stroke-width="3"/>'
+        +iniText(160,62,26,'#ffffff')
+        +'<path d="M142 84h36" stroke="'+a+'" stroke-width="4" stroke-linecap="round"/>';
+    default:
+      return '<circle cx="160" cy="64" r="38" fill="'+p+'"/>'+iniText(160,65,28,'#ffffff');
   }
+}
+
+function conceptSVG(concept,mode){
+  var dark=(mode==='dark');
+  var bg=dark?'#0d1510':'#fbfdf9';
+  var fg=dark?'#eef7ee':'#111a14';
+  var muted=dark?'#8fb598':'#7d927f';
+  var display=concept.styleUpper?concept.brand.toUpperCase():concept.brand;
+  var size=display.length>20?19:(display.length>13?23:28);
+  var ctx={palette:concept.palette,fg:fg,bg:bg,initials:concept.initials,font:concept.font};
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 320 190" role="img" aria-label="'+esc(concept.brand)+' logo concept">'
+    +'<rect width="320" height="190" rx="14" fill="'+bg+'"/>'
+    +markSVG(concept.type,ctx)
+    +'<text x="160" y="140" text-anchor="middle" font-family="'+esc(concept.font.stack)+'" font-size="'+size+'" font-weight="'+concept.font.weight+'" letter-spacing="'+concept.font.spacing+'" fill="'+fg+'">'+esc(display)+'</text>'
+    +'<rect x="142" y="150" width="36" height="3" rx="1.5" fill="'+concept.palette[1]+'"/>'
+    +'<text x="160" y="170" text-anchor="middle" font-family="'+esc(concept.font.stack)+'" font-size="10.5" font-weight="700" letter-spacing="3.2" fill="'+muted+'">'+esc(concept.descriptor.toUpperCase())+'</text>'
+    +'</svg>';
+}
+
+function generateConcepts(input){
+  var brand=(input.brand||'').trim()||'Your Brand';
+  var industry=INDUSTRIES[input.industry]?input.industry:'coffee';
+  var style=STYLES[input.style]?input.style:'modern';
+  var seed=(typeof input.seed==='number'&&isFinite(input.seed))?Math.floor(input.seed):1;
+  var rng=mulberry32(hashSeed(brand.toLowerCase()+'|'+industry+'|'+style+'|'+seed));
+  var ind=INDUSTRIES[industry],sty=STYLES[style];
+
+  var preferred=shuffled(ind.types.concat(sty.types).filter(function(t,i,arr){return arr.indexOf(t)===i;}),rng);
+  var rest=shuffled(ALL_TYPES.filter(function(t){return preferred.indexOf(t)<0;}),rng);
+  var types=preferred.concat(rest).slice(0,6);
+
+  var paletteOrder=shuffled(PALETTES.map(function(_,i){return i;}),rng);
+  paletteOrder.sort(function(x,y){
+    var dx=(x-ind.palette+PALETTES.length)%PALETTES.length;
+    var dy=(y-ind.palette+PALETTES.length)%PALETTES.length;
+    return dx-dy;
+  });
+  var fontStart=Math.floor(rng()*sty.fonts.length);
+
+  var concepts=[];
+  for(var i=0;i<6;i++){
+    concepts.push({
+      index:i,
+      brand:brand,
+      initials:initialsOf(brand),
+      industry:industry,
+      industryLabel:ind.label,
+      descriptor:ind.descriptor,
+      style:style,
+      styleLabel:sty.label,
+      styleUpper:sty.upper,
+      seed:seed,
+      type:types[i],
+      palette:PALETTES[paletteOrder[i%paletteOrder.length]],
+      font:FONTS[sty.fonts[(fontStart+i)%sty.fonts.length]]
+    });
+  }
+  return concepts;
+}
+
+var api={generateConcepts:generateConcepts,conceptSVG:conceptSVG,initialsOf:initialsOf,slugOf:slugOf,esc:esc};
+if(typeof globalThis!=='undefined')globalThis.__logoDemo=api;
+if(typeof document==='undefined')return;
+
+/* ---------- Browser UI ---------- */
+var form=document.getElementById('studio-form');
+if(!form)return;
+var brandInput=document.getElementById('brand-input');
+var industryInput=document.getElementById('industry-input');
+var styleInput=document.getElementById('style-input');
+var tilesEl=document.getElementById('tiles');
+var statusEl=document.getElementById('studio-status');
+var chipFont=document.getElementById('chip-font');
+var chipSwatches=document.getElementById('chip-swatches');
+var chipSeed=document.getElementById('chip-seed');
+var lightBtn=document.getElementById('btn-light');
+var darkBtn=document.getElementById('btn-dark');
+
+var state={seed:20261222,mode:'light',selected:0,concepts:[]};
+
+function setStatus(html){statusEl.innerHTML=html;}
+
+function render(){
+  tilesEl.innerHTML=state.concepts.map(function(c,i){
+    var selected=(i===state.selected);
+    return '<button type="button" class="tile'+(state.mode==='dark'?' dark':'')+(selected?' selected':'')+'" data-index="'+i+'" aria-pressed="'+selected+'" aria-label="Select logo concept '+(i+1)+' for '+esc(c.brand)+'">'
+      +'<span class="num">0'+(i+1)+'</span>'
+      +(selected?'<span class="sel">Selected</span>':'')
+      +conceptSVG(c,state.mode)
+      +'</button>';
+  }).join('');
+  var sel=state.concepts[state.selected];
+  if(sel){
+    chipFont.textContent='Typeface · '+sel.font.name;
+    chipSwatches.innerHTML=sel.palette.map(function(col){
+      return '<span class="sw" style="background:'+col+'"></span>';
+    }).join('');
+    chipSeed.textContent='Seed · '+sel.seed+' · '+sel.styleLabel;
+  }
+  lightBtn.setAttribute('aria-pressed',String(state.mode==='light'));
+  darkBtn.setAttribute('aria-pressed',String(state.mode==='dark'));
+}
+
+function generate(announce){
+  state.concepts=generateConcepts({
+    brand:brandInput.value,
+    industry:industryInput.value,
+    style:styleInput.value,
+    seed:state.seed
+  });
+  if(state.selected>=state.concepts.length)state.selected=0;
+  render();
+  if(announce!==false){
+    var c=state.concepts[0];
+    setStatus('Generated <strong>6 concepts</strong> for <strong>'+esc(c.brand)+'</strong> ('+esc(c.industryLabel)+', '+esc(c.styleLabel)+', seed '+c.seed+') in your browser. Click a tile to select it, then download the SVG or PNG.');
+  }
+}
+
+form.addEventListener('submit',function(ev){ev.preventDefault();generate();});
+document.getElementById('regen-btn').addEventListener('click',function(){
+  state.seed=Math.floor(Math.random()*900000)+1000;
+  state.selected=0;
+  generate();
+});
+industryInput.addEventListener('change',function(){generate();});
+styleInput.addEventListener('change',function(){generate();});
+tilesEl.addEventListener('click',function(ev){
+  var tile=ev.target.closest?ev.target.closest('.tile'):null;
+  if(!tile)return;
+  state.selected=parseInt(tile.getAttribute('data-index'),10)||0;
+  render();
+  setStatus('Selected <strong>concept '+(state.selected+1)+'</strong>. Download it as SVG or PNG below — the export includes the '+state.mode+' background you are previewing.');
+});
+lightBtn.addEventListener('click',function(){state.mode='light';render();});
+darkBtn.addEventListener('click',function(){state.mode='dark';render();});
+
+function triggerDownload(url,filename){
+  var a=document.createElement('a');
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+}
+function selectedSVG(){
+  var c=state.concepts[state.selected];
+  return c?'<?xml version="1.0" encoding="UTF-8"?>\n'+conceptSVG(c,state.mode):null;
+}
+document.getElementById('download-svg').addEventListener('click',function(){
+  var c=state.concepts[state.selected],svg=selectedSVG();
+  if(!c||!svg)return;
+  var url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+  triggerDownload(url,slugOf(c.brand)+'-logo-concept-'+(state.selected+1)+'.svg');
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+  setStatus('Downloaded <strong>SVG</strong> for concept '+(state.selected+1)+' ('+state.mode+' background).');
+});
+document.getElementById('download-png').addEventListener('click',function(){
+  var c=state.concepts[state.selected],svg=selectedSVG();
+  if(!c||!svg)return;
+  var url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+  var img=new Image();
+  img.onload=function(){
+    try{
+      var canvas=document.createElement('canvas');
+      canvas.width=1280;canvas.height=760;
+      var ctx=canvas.getContext('2d');
+      ctx.drawImage(img,0,0,1280,760);
+      URL.revokeObjectURL(url);
+      if(canvas.toBlob){
+        canvas.toBlob(function(blob){
+          if(!blob){setStatus('PNG export failed in this browser — the SVG download still works.');return;}
+          var pngUrl=URL.createObjectURL(blob);
+          triggerDownload(pngUrl,slugOf(c.brand)+'-logo-concept-'+(state.selected+1)+'.png');
+          setTimeout(function(){URL.revokeObjectURL(pngUrl);},4000);
+          setStatus('Downloaded <strong>PNG</strong> (1280 × 760) for concept '+(state.selected+1)+' ('+state.mode+' background).');
+        },'image/png');
+      }else{
+        triggerDownload(canvas.toDataURL('image/png'),slugOf(c.brand)+'-logo-concept-'+(state.selected+1)+'.png');
+        setStatus('Downloaded <strong>PNG</strong> (1280 × 760) for concept '+(state.selected+1)+' ('+state.mode+' background).');
+      }
+    }catch(err){
+      URL.revokeObjectURL(url);
+      setStatus('PNG export failed in this browser — the SVG download still works.');
+    }
+  };
+  img.onerror=function(){
+    URL.revokeObjectURL(url);
+    setStatus('PNG export failed in this browser — the SVG download still works.');
+  };
+  img.src=url;
+});
+
+generate();
+
+/* ---------- Reveal on scroll ---------- */
+var els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  els.forEach(function(el){io.observe(el);});
+}else{
+  els.forEach(function(el){el.classList.add('in');});
+}
 })();
 </script>
 </body>
