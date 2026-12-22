@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Logo Generator — Demo</title>
+<meta name="description" content="Self-hosted PHP + MySQL logo generator: brand brief to six original SVG logo concepts, browser editor, SVG and transparent PNG export.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#16213a;background:#f6f8fc}
+.banner{background:#fff3cd;color:#664d03;padding:12px 20px;text-align:center;font-size:14px;border-bottom:1px solid #ffe69c}
+header{background:linear-gradient(135deg,#1d3fae,#6d28d9);color:#fff;padding:64px 20px;text-align:center}
+header h1{margin:0 0 12px;font-size:40px}header p{max-width:720px;margin:0 auto 24px;opacity:.92;line-height:1.6}
+.btn{display:inline-block;background:#fff;color:#1d3fae;font-weight:700;padding:12px 26px;border-radius:999px;text-decoration:none}
+main{max-width:1080px;margin:0 auto;padding:40px 20px}
+h2{text-align:center;margin:40px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:22px}
+.card h3{margin-top:0}.price{font-size:32px;font-weight:800}.price span{font-size:14px;color:#64748b;font-weight:400}
+footer{text-align:center;color:#64748b;padding:32px 20px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="banner"><strong>Static demo only.</strong> This page shows what the product does. The full PHP + MySQL application needs its own hosting and does not run on GitHub Pages.</div>
+<header>
+<h1>AI Logo Generator</h1>
+<p>Turn a brand brief into six original logo concepts, refine typography, colors and lockup in a browser editor with light/dark preview, and export safe SVG plus transparent PNG assets.</p>
+<a class="btn" href="https://github.com/shubhamgautambagde/ai-logo-generator">View source on GitHub</a>
+</header>
+<main>
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><h3>1. Brand brief</h3><p>Company, tagline, industry, mood, preferred mark, audience and palette — validated server-side with quota checks.</p></div>
+<div class="card"><h3>2. Six concepts</h3><p>A deterministic local procedural SVG engine generates six original concepts per brief. No external AI provider is called by default.</p></div>
+<div class="card"><h3>3. Edit &amp; export</h3><p>Adjust typeface, lockup and palette slots, preview light/dark, then export sanitized SVG and transparent PNG with provenance records.</p></div>
+</div>
+<h2>Features</h2>
+<div class="grid">
+<div class="card"><h3>Accounts</h3><p>Registration, password reset, profile, account export and deletion. Guests can build briefs that migrate on registration.</p></div>
+<div class="card"><h3>Plans &amp; quotas</h3><p>Free / Pro / Business catalogue with server-side quota enforcement and credit tracking.</p></div>
+<div class="card"><h3>Admin</h3><p>Dashboard metrics, users, plans, settings, audit log, job queue, contact messages and export moderation.</p></div>
+<div class="card"><h3>Security</h3><p>Bcrypt hashing, CSRF tokens, rate limits, parameterized SQL, SVG allowlist sanitizer and private random-named storage.</p></div>
+</div>
+<h2>Pricing</h2>
+<div class="grid">
+<div class="card"><h3>Free Starter</h3><p class="price">₹0<span>/month</span></p><p>10 credits per month to try the generator and editor.</p></div>
+<div class="card"><h3>Pro Creator</h3><p class="price">₹999<span>/month</span></p><p>100 credits per month with SVG, PNG and ZIP exports.</p></div>
+<div class="card"><h3>Agency Studio</h3><p class="price">₹2,499<span>/month</span></p><p>500 credits per month for teams and client work.</p></div>
+</div>
+<h2>Honest limits</h2>
+<div class="card">
+<p>Generation is a local deterministic SVG engine — no external AI provider is wired, and the provider settings screen reports a disabled state rather than faking a remote call. There is no live payment gateway yet: checkout records a pending transaction only. Mail defaults to a local log until SMTP is configured.</p>
+</div>
+</main>
+<footer>AI Logo Generator · PHP 8.3+ / MySQL 8+ · <a href="https://github.com/shubhamgautambagde/ai-logo-generator">github.com/shubhamgautambagde/ai-logo-generator</a></footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# AI Logo Generator — public document root
+# Front controller routing + hardening for Apache/shared hosting (cPanel).
+# On Nginx use the equivalent location/try_files block documented in SETUP.md.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Serve existing files/directories (assets); everything else -> front controller.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Block execution / listing of stray files and dotfiles.
+<IfModule mod_mod_authz_core.c>
+    <FilesMatch "\.(ini|log|sql|md|json|lock)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<FilesMatch "^\.">
+    <IfModule mod_mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+# Baseline security headers (mirrored by PHP Security class as the authoritative layer).
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Long cache for versioned assets; HTML responses are never cached privately.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+    ExpiresByType image/png "access plus 7 days"
+</IfModule>
+
+DirectoryIndex index.php
+Options -Indexes

@@ -1,0 +1,20 @@
+# --- Live secrets and local state (never committed) ---
+config/config.php
+install/.locked
+
+# --- Runtime private data ---
+storage/private/exports/svg/*
+storage/private/exports/png/*
+storage/private/exports/zip/*
+storage/private/sessions/*
+storage/private/uploads/*
+storage/logs/*
+storage/cache/*
+
+# Keep the directory structure via .gitkeep files (ignored above by content, not the keepers)
+!storage/**/.gitkeep
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

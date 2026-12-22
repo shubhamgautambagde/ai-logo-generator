@@ -1,0 +1,10 @@
+# Private storage: must never be web-accessible. On shared hosting the entire
+# storage/ directory must live ABOVE the public document root. This file is a
+# fallback for misconfigured vhosts that point the web root at the project.
+<IfModule mod_mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule mod_mod_access_compat.c>
+    Order deny,allow
+    Deny from all
+</IfModule>
